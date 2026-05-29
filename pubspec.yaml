@@ -1,0 +1,67 @@
+name: kr_lotto
+description: "AI 로또 & 파워볼 엔진 프로 모바일 마이그레이션 프로젝트"
+
+# 퍼블리싱 방지 설정
+publish_to: 'none'
+
+# 앱의 버전 정보
+version: 1.0.0+1
+
+# [오류 해결 핵심] Dart 3.x 환경에 맞춘 안정적인 SDK 제약 조건
+environment:
+  sdk: '^3.1.0'
+
+# 프로젝트에 필요한 웹 기능 이식용 라이브러리 목록
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # 웹의 localStorage를 1:1 대체하는 데이터 저장소
+  shared_preferences: ^2.2.2
+  
+  # 웹의 Canvas Confetti 파티클 효과를 1:1 대체하는 애니메이션 라이브러리
+  confetti: ^0.7.0
+  intl: ^0.20.2
+  mobile_scanner: ^7.2.0
+  permission_handler: ^12.0.1
+  url_launcher: ^6.3.2
+  google_mobile_ads: ^8.0.0
+  
+  # 💡 [필수 추가] 동행복권 API 호출 및 Supabase DB 연동용 패키지
+  http: ^1.2.1
+  supabase_flutter: ^2.5.0
+
+# 개발용 의존성 설정
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # 앱 아이콘 자동 생성 라이브러리
+  flutter_launcher_icons: ^0.13.1
+  # 네이티브 스플래시(흰 화면 제거) 패키지
+  flutter_native_splash: ^2.4.0
+
+# Flutter 기본 테마 및 머티리얼 디자인 사용 설정
+flutter:
+  uses-material-design: true
+  
+  # 앱 내에서 이미지를 사용할 수 있도록 에셋 경로 등록
+  assets:
+    - assets/icon/
+
+# 앱 아이콘 생성 설정 (Pro 엔진 최적화)
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/lotto645_icon.png"
+  adaptive_icon_background: "#141414" 
+  adaptive_icon_foreground: "assets/icon/lotto645_icon.png"
+
+# 네이티브 스플래시 생성 설정 (OS단 흰 화면 원천 차단)
+flutter_native_splash:
+  color: "#141414"
+  image: "assets/icon/lotto645_icon.png"
+  android: true
+  ios: true
+  android_12:
+    image: "assets/icon/lotto645_icon.png"
+    color: "#141414"
